@@ -19,18 +19,19 @@ exclude = [
     "roadmap.md",
     "rust-toolchain.toml",
     "rustfmt.toml",
+    "tests/floci/",
 ]
 
 [dependencies]
 console = "0.16.6"
 tracing-subscriber = { version = "0.3.23", features = ["json"] }
 tracing = "0.1.44"
-clap = { version = "4.6.7", features = ["derive"] }
-aws-config = "1.12.0"
-aws-sdk-sso = { version = "1.114.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
-tokio = { version = "1.53.2", features = ["full", "time"] }
-aws-sdk-ssooidc = { version = "1.116.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
-webbrowser = "1.2.4"
+clap = { version = "4.6.10", features = ["derive"] }
+aws-config = "1.13.4"
+aws-sdk-sso = { version = "1.123.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+tokio = { version = "1.54.1", features = ["full", "time"] }
+aws-sdk-ssooidc = { version = "1.125.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+webbrowser = "1.2.8"
 shellexpand = "3.1.2"
 configparser = "3.3.0"
 tiny-tracing = "0.4.0"
@@ -41,3 +42,4 @@ strip = "debuginfo"
 
 [dev-dependencies]
 mockall = "0.15.0"
+tokio = { version = "1.54.1", features = ["test-util"] }
