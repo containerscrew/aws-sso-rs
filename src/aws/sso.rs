@@ -40,6 +40,7 @@ pub async fn get_account_credentials(
     account_id: &String,
     token: &String,
     account_name: &str,
+    role_suffix: Option<&str>,
 ) -> Result<Vec<AccountCredentials>, sso::Error> {
     let roles = client
         .list_account_roles()
@@ -54,6 +55,9 @@ pub async fn get_account_credentials(
     let mut account_credentials: Vec<AccountCredentials> = vec![];
 
     for role in roles {
+        if !matches_role_suffix(role.role_name.as_deref(), role_suffix) {
+            continue;
+        }
         let role_credentials = client
             .get_role_credentials()
             .role_name(role.role_name.clone().unwrap())
@@ -87,4 +91,30 @@ pub async fn get_account_credentials(
     }
 
     Ok(account_credentials)
+}
+
+fn matches_role_suffix(role_name: Option<&str>, suffix: Option<&str>) -> bool {
+    match suffix {
+        Some(suffix) => role_name.is_some_and(|name| name.ends_with(suffix)),
+        None => true,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::matches_role_suffix;
+
+    #[test]
+    fn suffix_filters_original_role_names_case_sensitively() {
+        assert!(matches_role_suffix(Some("sysops-ro"), Some("-ro")));
+        assert!(!matches_role_suffix(Some("sysops"), Some("-ro")));
+        assert!(!matches_role_suffix(Some("sysops-RO"), Some("-ro")));
+        assert!(!matches_role_suffix(None, Some("-ro")));
+    }
+
+    #[test]
+    fn no_suffix_keeps_all_roles() {
+        assert!(matches_role_suffix(Some("sysops"), None));
+        assert!(matches_role_suffix(Some("sysops-ro"), None));
+    }
 }

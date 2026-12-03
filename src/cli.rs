@@ -43,6 +43,12 @@ pub struct Args {
     )]
     pub aws_region: String,
     #[arg(
+        long = "role-suffix",
+        help = "Fetch only roles whose original name ends with this suffix (case-sensitive)",
+        allow_hyphen_values = true
+    )]
+    pub role_suffix: Option<String>,
+    #[arg(
         long = "role-overrides",
         help = "Override the role name in the profile ~/.aws/credentials. Default to [AccountName@RoleName]. Ej: --role-overrides role1=newrolename,role2=newrolename2",
         value_parser = parse_key_val_string,
@@ -90,5 +96,33 @@ mod tests {
     fn test_print_after_help_message() {
         let expected = "Author: containerscrew \nWebsite: github.com/containerscrew/aws-sso-rs\nLicense: GPL 3\nIssues: github.com/containerscrew/aws-sso-rs/issues";
         assert_eq!(print_after_help_message(), expected);
+    }
+
+    #[test]
+    fn role_suffix_accepts_a_leading_hyphen() {
+        let args = Args::try_parse_from([
+            "aws-sso-rs",
+            "--start-url",
+            "https://example.com/start",
+            "--aws-region",
+            "us-east-1",
+            "--role-suffix",
+            "-ro",
+        ])
+        .unwrap();
+        assert_eq!(args.role_suffix.as_deref(), Some("-ro"));
+    }
+
+    #[test]
+    fn role_suffix_is_optional() {
+        let args = Args::try_parse_from([
+            "aws-sso-rs",
+            "--start-url",
+            "https://example.com/start",
+            "--aws-region",
+            "us-east-1",
+        ])
+        .unwrap();
+        assert_eq!(args.role_suffix, None);
     }
 }

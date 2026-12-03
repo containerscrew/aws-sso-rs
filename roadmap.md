@@ -11,7 +11,7 @@ Planned improvements for `aws-sso-rs`, ordered by priority: correctness and data
 7. **Expand tests.** Complete the `mockall` coverage for OIDC polling and the SSO portal calls,
    cover profile name resolution and `key=value` parsing, and extend the initial Floci OIDC contract
    test through the access portal.
-8. **Filtering options.** Add `--account`/`--role` filters (names or ids) to fetch only a subset of accounts.
+8. **Filtering options.** Extend `--role-suffix` with `--account`/`--role` filters (names or ids).
 9. **Refactor.** Share the retry/client builder between `sso` and `sso_oidc`, take `&str` instead of `&String`, and drop `async` where nothing is awaited.
 10. **Release hardening.** Publish SHA256 checksums for every release asset (done for the zips, extend to a single `checksums.txt`) and consider signing artifacts.
 11. **Declare a minimum supported Rust version.** Add `rust-version` back to `Cargo.toml` once the lowest compatible version is known (e.g. with `cargo msrv`).

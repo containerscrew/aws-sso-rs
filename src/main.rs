@@ -99,6 +99,7 @@ async fn main() -> Result<(), BoxError> {
         .map(|account| {
             let sso_client = &sso_client;
             let token = &token;
+            let role_suffix = cli.role_suffix.as_deref();
 
             async move {
                 let account_name = &account.account_name.unwrap();
@@ -108,6 +109,7 @@ async fn main() -> Result<(), BoxError> {
                     &account.account_id.unwrap(),
                     token,
                     account_name,
+                    role_suffix,
                 )
                 .await
                 {

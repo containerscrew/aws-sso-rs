@@ -129,6 +129,7 @@ aws-sso-rs --start-url https://mycompany.awsapps.com/start --aws-region eu-west-
 | --------------------- | -------------------------------------------------------------------- | ----------- |
 | `-s`, `--start-url`   | AWS SSO start URL. **Required**.                                     |             |
 | `-r`, `--aws-region`  | Region where SSO is configured.                                      | `us-east-1` |
+| `--role-suffix`       | Fetch roles whose original names end with this case-sensitive suffix. | all roles   |
 | `--role-overrides`    | Rename role names in the profiles, `role=newname[,role2=newname2]`.  |             |
 | `--account-overrides` | Rename account names in the profiles, `account=new[,account2=new2]`. |             |
 | `-l`, `--log-level`   | `error`, `warn`, `info`, `debug` or `trace`.                         | `info`      |
@@ -137,6 +138,15 @@ aws-sso-rs --start-url https://mycompany.awsapps.com/start --aws-region eu-west-
 ```shell
 aws-sso-rs -s https://mycompany.awsapps.com/start -r eu-west-1
 ```
+
+Fetch only roles ending in `-ro` across all accessible accounts:
+
+```shell
+aws-sso-rs -s https://mycompany.awsapps.com/start -r eu-west-1 --role-suffix=-ro
+```
+
+The filter matches original AWS role names before overrides. It does not preserve excluded profiles
+in the credentials file. If no credentials are fetched, the file is not written.
 
 ### Logging
 
