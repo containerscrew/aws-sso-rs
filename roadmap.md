@@ -8,7 +8,9 @@ Planned improvements for `aws-sso-rs`, ordered by priority: correctness and data
 4. **Honest error reporting.** Print a summary of the accounts that failed and exit non-zero when any of them did. Drop the misleading "Retrying..." message (retries are done by the SDK).
 5. **Fix `--role-overrides` semantics.** A non-empty override currently replaces the whole profile name, so several accounts with the same role collide. It should produce `AccountName@new-role`, as documented.
 6. **Do not leak secrets in logs.** Implement `Debug` for `AccountCredentials` manually, redacting keys and tokens.
-7. **Tests.** Cover profile name resolution and `key=value` parsing, and use `mockall` (already a dev-dependency) for the AWS calls.
+7. **Expand tests.** Complete the `mockall` coverage for OIDC polling and the SSO portal calls,
+   cover profile name resolution and `key=value` parsing, and extend the initial Floci OIDC contract
+   test through the access portal.
 8. **Filtering options.** Add `--account`/`--role` filters (names or ids) to fetch only a subset of accounts.
 9. **Refactor.** Share the retry/client builder between `sso` and `sso_oidc`, take `&str` instead of `&String`, and drop `async` where nothing is awaited.
 10. **Release hardening.** Publish SHA256 checksums for every release asset (done for the zips, extend to a single `checksums.txt`) and consider signing artifacts.

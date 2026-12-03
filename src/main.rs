@@ -1,10 +1,10 @@
-use crate::aws::{
-    AccountCredentials, DeviceAuthCredentials, DeviceClientCredentials, get_account_credentials,
-    get_account_list, get_device_authorization_credentials, poll_token,
-    register_device_credentials,
-};
 use crate::cli::Args;
 use crate::utils::{open_browser_url, write_configuration};
+use aws_sso_rs::aws::{
+    self, AccountCredentials, DeviceAuthCredentials, DeviceClientCredentials,
+    get_account_credentials, get_account_list, get_device_authorization_credentials, poll_token,
+    register_device_credentials,
+};
 use clap::Parser;
 use futures_util::{StreamExt, stream};
 use std::collections::HashMap;
@@ -13,7 +13,6 @@ use tiny_tracing::Logger;
 use tokio::time::Instant;
 use tracing::{Level, error, info, warn};
 
-mod aws;
 mod cli;
 mod utils;
 

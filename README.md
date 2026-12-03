@@ -257,8 +257,29 @@ cd aws-sso-rs
 cargo build
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
-cargo test
+make test
 ```
+
+`make test` uses `cargo-nextest` and runs only unit tests. The polling test in
+`src/aws/sso_oidc.rs` is a worked `mockall` example.
+
+Local integration tests require `curl` plus either Docker with Compose or Podman with
+`podman-compose`:
+
+```shell
+make test-integration
+```
+
+This target selects `docker compose` when available, otherwise falls back to `podman-compose`. It
+starts Floci, waits for it to become healthy, runs only the Floci contract tests with visible output
+and stops the container afterward. Force a backend when needed:
+
+```shell
+make test-integration COMPOSE=podman-compose
+```
+
+Secrets and device codes are redacted from the test output. See the complete local setup and
+extension guide under [`tests/floci`](./tests/floci/README.md).
 
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org). Releases are cut with
   [cocogitto](https://docs.cocogitto.io) (`cog bump`), configured in [`cog.toml`](./cog.toml).

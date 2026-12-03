@@ -28,6 +28,7 @@ The flow, in order:
 
 Source layout:
 
+- `src/lib.rs` — exposes reusable components to the binary and integration tests.
 - `src/main.rs` — entry point: wires the flow above together, the logger
   setup (`tiny-tracing`) and the concurrent per-account fetch.
 - `src/cli.rs` — `clap` derive definition (`Args`) and the `key=value` parser used by the
@@ -56,6 +57,7 @@ Root files:
 - `.github/dependabot.yml` — weekly grouped updates for `cargo` and `github-actions`.
 - `roadmap.md` — numbered list of planned fixes and improvements, written for the
   maintainer to implement by hand.
+- `tests/` — ignored-by-default Floci contract tests and their local Docker Compose setup.
 
 ## What the agent does here
 
@@ -101,11 +103,16 @@ cargo build --release                                     # release build
 cargo fmt --all -- --check                                # check formatting
 cargo fmt --all                                           # apply formatting
 cargo clippy --all-targets --all-features -- -D warnings  # lint, must be clean
-cargo test --locked                                       # what CI runs
+make test                                                 # unit tests only, via cargo-nextest
+make test-integration                                     # Floci contract tests
 cargo publish --dry-run                                   # verify the crate packages
 ```
 
-There are no tests yet; adding them is on the roadmap.
+Unit tests run without external services. `make test-integration` requires `curl` and either Docker
+with Compose or Podman with `podman-compose`; it selects Docker first, falls back to Podman, starts
+and stops Floci, and runs the otherwise ignored contract tests. Override detection with
+`COMPOSE=podman-compose` or `COMPOSE="docker compose"`. See `tests/floci/README.md` for the fixture,
+security constraints and extension workflow.
 
 ## Security
 

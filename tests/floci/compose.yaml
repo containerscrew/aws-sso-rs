@@ -1,0 +1,6 @@
+services:
+  floci:
+    image: floci/floci:2.3.0
+    container_name: floci
+    ports:
+      - "127.0.0.1:4566:4566"
