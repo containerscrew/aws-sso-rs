@@ -450,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "aws-sso-rs"
-version = "1.7.1"
+version = "1.8.0"
 dependencies = [
  "aws-config",
  "aws-sdk-sso",

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 - - -
+## v1.8.0 - 2026-12-03
+#### Features
+- filter roles by suffix - (d5be99f) - containerscrew
+#### Tests
+- add OIDC contract and polling tests - (ceef700) - containerscrew
+#### Build system
+- (**deps**) update Rust dependencies - (9314ba2) - containerscrew
+#### Miscellaneous Chores
+- (**deps**) bump the cargo-minor-patch group with 5 updates - (f3596d6) - dependabot[bot]
+
+- - -
+
 ## v1.7.1 - 2026-10-20
 #### Documentation
 - document cog bump --patch in AGENTS.md - (f0cebcb) - containerscrew
