@@ -139,7 +139,8 @@ aws-sso-rs --start-url https://mycompany.awsapps.com/start --aws-region eu-west-
 aws-sso-rs -s https://mycompany.awsapps.com/start -r eu-west-1
 ```
 
-Fetch only roles ending in `-ro` across all accessible accounts:
+If each account has an administrator role and a read-only role ending in `-ro`, fetch only the
+read-only profiles across all accessible accounts:
 
 ```shell
 aws-sso-rs -s https://mycompany.awsapps.com/start -r eu-west-1 --role-suffix=-ro
@@ -147,6 +148,10 @@ aws-sso-rs -s https://mycompany.awsapps.com/start -r eu-west-1 --role-suffix=-ro
 
 The filter matches original AWS role names before overrides. It does not preserve excluded profiles
 in the credentials file. If no credentials are fetched, the file is not written.
+
+This can be useful for local AI agents that do not need write access. The suffix is only a naming
+filter: verify that the matching roles actually have read-only permissions. Any other credentials
+available to an agent must also be restricted separately.
 
 ### Logging
 
